@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>arXiv cs.AI - 教学论文</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#06B6D4',
+                        accent: '#F59E0B',
+                        dark: '#1E293B',
+                        light: '#F8FAFC'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'PingFang SC', 'Microsoft YaHei', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-hover {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.15);
+        }
+        
+        .link-hover {
+            transition: color 0.15s ease;
+        }
+        
+        .link-hover:hover {
+            color: #3B82F6;
+        }
+        
+        .section-number {
+            background: linear-gradient(135deg, #3B82F6 0%, #06B6D4 100%);
+        }
+        
+        .pros-gradient {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+        }
+        
+        .cons-gradient {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 leading-relaxed">
+    <div class="min-h-screen">
+        <!-- 大标题区 -->
+        <header class="gradient-bg text-white py-16 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-white/20 rounded-2xl mb-6">
+                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                </div>
+                <h1 class="text-4xl sm:text-5xl font-bold mb-4 tracking-tight">arXiv cs.AI</h1>
+                <p class="text-lg sm:text-xl text-white/90 font-medium">人工智能学术论文预印本平台</p>
+                <a href="https://arxiv.org/list/cs.AI/recent" target="_blank" class="inline-flex items-center gap-2 mt-4 text-white/80 hover:text-white transition-colors duration-200 text-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                    </svg>
+                    https://arxiv.org/list/cs.AI/recent
+                </a>
+            </div>
+        </header>
+
+        <!-- 目录导航 -->
+        <nav class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+                <div class="flex items-center gap-2 text-slate-500 mb-3">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path>
+                    </svg>
+                    <span class="font-semibold text-slate-700">目录导航</span>
+                </div>
+                <ul class="flex flex-wrap gap-2">
+                    <li><a href="#overview" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 text-sm font-medium hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200">网站概述</a></li>
+                    <li><a href="#highlights" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 text-sm font-medium hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200">核心要点</a></li>
+                    <li><a href="#scenarios" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 text-sm font-medium hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200">使用场景</a></li>
+                    <li><a href="#evaluation" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 text-sm font-medium hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200">优缺点</a></li>
+                    <li><a href="#conclusion" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 text-sm font-medium hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200">总结建议</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- 主内容区 -->
+        <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+            
+            <!-- 网站概述 -->
+            <section id="overview" class="bg-white rounded-2xl p-8 shadow-sm border border-slate-100 card-hover">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="section-number w-10 h-10 rounded-xl flex items-center justify-center text-white font-bold text-lg flex-shrink-0">1</div>
+                    <h2 class="text-2xl font-bold text-slate-900">网站概述</h2>
+                </div>
+                <p class="text-slate-700 text-lg leading-relaxed">
+                    arXiv cs.AI 是康奈尔大学运营的 arXiv 预印本平台中专注于人工智能（Artificial Intelligence）领域的板块。该页面展示计算机科学人工智能类别下最新提交的学术论文列表，每日更新，涵盖全球研究者提交的未经过同行评审的前沿研究成果。目前该类别已累计收录超过1195篇论文，是AI研究者获取最新学术动态的重要渠道。
+                </p>
+            </section>
+
+            <!-- 核心要点 -->
+            <section id="highlights" class="bg-white rounded-2xl p-8 shadow-sm border border-slate-100 card-hover">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="section-number w-10 h-10 rounded-xl flex items-center justify-center text-white font-bold text-lg flex-shrink-0">2</div>
+                    <h2 class="text-2xl font-bold text-slate-900">核心要点与亮点</h2>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-slate-50 rounded-xl p-6 border border-slate-100">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold text-slate-900">核心功能</h3>
+                        </div>
+                        <p class="text-slate-700 leading-relaxed">
+                            提供AI领域最新论文的标题、作者、摘要和分类信息；支持PDF、HTML和其他格式下载；可按日期浏览（Fri, Thu, Wed, Tue, Mon）；提供高级搜索功能，支持按标题、作者、摘要、期刊引用、DOI等多维度检索。
+                        </p>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl p-6 border border-slate-100">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-lg bg-cyan-100 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold text-slate-900">技术亮点</h3>
+                        </div>
+                        <p class="text-slate-700 leading-relaxed">
+                            开放获取（Open Access）模式，所有论文免费下载；与Cornell University合作运营，获得Simons Foundation等机构支持；支持邮件订阅，用户可订阅每日最新论文推送；论文涵盖机器学习、自然语言处理、计算机视觉等多个AI子领域。
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 使用场景 -->
+            <section id="scenarios" class="bg-white rounded-2xl p-8 shadow-sm border border-slate-100 card-hover">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="section-number w-10 h-10 rounded-xl flex items-center justify-center text-white font-bold text-lg flex-shrink-0">3</div>
+                    <h2 class="text-2xl font-bold text-slate-900">典型使用场景</h2>
+                </div>
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-lg bg-indigo-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <strong class="text-slate-900 font-semibold">学术研究跟踪</strong>
+                            <p class="text-slate-600 mt-1">研究人员每日浏览最新论文列表，跟踪AI领域的前沿进展和研究趋势</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-lg bg-indigo-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <strong class="text-slate-900 font-semibold">文献检索与引用</strong>
+                            <p class="text-slate-600 mt-1">通过高级搜索功能查找特定主题的相关论文，获取PDF全文用于研究和引用</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-lg bg-indigo-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <strong class="text-slate-900 font-semibold">论文投稿与发布</strong>
+                            <p class="text-slate-600 mt-1">研究者将自己的研究成果以预印本形式发布到arXiv，快速获得学术社区的反馈和认可</p>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- 优缺点 -->
+            <section id="evaluation" class="bg-white rounded-2xl p-8 shadow-sm border border-slate-100 card-hover">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="section-number w-10 h-10 rounded-xl flex items-center justify-center text-white font-bold text-lg flex-shrink-0">4</div>
+                    <h2 class="text-2xl font-bold text-slate-900">优缺点评估</h2>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="pros-gradient rounded-xl p-6">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-lg bg-emerald-500/20 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-bold text-emerald-800">优点</h3>
+                        </div>
+                        <ul class="space-y-3 text-emerald-900">
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 mt-1">•</span>
+                                <span>免费开放获取，无付费墙限制，全球研究者平等访问</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 mt-1">•</span>
+                                <span>更新频率高，每日更新最新研究成果，时效性强</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 mt-1">•</span>
+                                <span>涵盖范围广泛，包含机器学习、多智能体系统、计算语言学等多个子领域</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 mt-1">•</span>
+                                <span>支持多种下载格式（PDF/HTML）和邮件订阅服务</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="cons-gradient rounded-xl p-6">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-lg bg-red-500/20 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-red-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-bold text-red-800">缺点/局限</h3>
+                        </div>
+                        <ul class="space-y-3 text-red-900">
+                            <li class="flex items-start gap-2">
+                                <span class="text-red-600 mt-1">•</span>
+                                <span>未经同行评审，论文质量参差不齐，需要读者自行甄别</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-red-600 mt-1">•</span>
+                                <span>界面设计较为传统，缺乏现代化的视觉呈现和交互体验</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-red-600 mt-1">•</span>
+                                <span>信息量巨大（每日50+篇新论文），容易造成信息过载</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 总结 -->
+            <section id="conclusion" class="bg-white rounded-2xl p-8 shadow-sm border border-slate-100 card-hover">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="section-number w-10 h-10 rounded-xl flex items-center justify-center text-white font-bold text-lg flex-shrink-0">5</div>
+                    <h2 class="text-2xl font-bold text-slate-900">总结与建议</h2>
+                </div>
+                <p class="text-slate-700 text-lg leading-relaxed">
+                    arXiv cs.AI 是全球AI研究者不可或缺的重要学术资源平台。对于希望跟踪人工智能前沿动态的研究者、学生和从业者，建议定期浏览该网站或订阅邮件推送，关注感兴趣的主题标签。使用时需注意预印本论文未经同行评审的特点，建议将arXiv作为获取最新研究灵感的渠道，但引用时优先选择已发表在正式期刊或会议上的版本。对于初学者，可结合其他学术数据库（如Google Scholar、Semantic Scholar）进行交叉验证和深入学习。
+                </p>
+            </section>
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="bg-slate-900 text-slate-300 py-8 px-4 sm:px-6 lg:px-8 mt-12">
+            <div class="max-w-4xl mx-auto text-center space-y-2">
+                <p class="flex items-center justify-center gap-2 flex-wrap">
+                    <span class="inline-flex items-center gap-1">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                        生成时间: 2026-03-08
+                    </span>
+                    <span class="text-slate-600">|</span>
+                    <a href="https://arxiv.org/list/cs.AI/recent" target="_blank" class="inline-flex items-center gap-1 text-amber-400 hover:text-amber-300 transition-colors duration-200">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                        访问原始网站
+                    </a>
+                </p>
+                <p class="text-sm text-slate-500">
+                    使用缓存: 是（外部链接数据）
+                </p>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
